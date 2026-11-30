@@ -1,0 +1,100 @@
+{
+  "site": "https://jichangquan.homes",
+  "primaryEngine": "Microsoft Bing",
+  "coreKeyword": "机场推荐",
+  "clusters": [
+    {
+      "id": "recommendations",
+      "name": "机场推荐与排行榜",
+      "pillarUrl": "/",
+      "supportingUrls": [
+        "/rankings/",
+        "/ladder/",
+        "/recommend/value/",
+        "/recommend/budget/",
+        "/recommend/stable/",
+        "/recommend/monthly/",
+        "/recommend/annual/",
+        "/recommend/beginner/"
+      ]
+    },
+    {
+      "id": "brands-and-reviews",
+      "name": "品牌数据库与深度评测",
+      "pillarUrl": "/brands/",
+      "supportingUrls": [
+        "/reviews/",
+        "/comparisons/",
+        "/brands/guangnianti/",
+        "/brands/jilianyun/",
+        "/brands/kuaili/",
+        "/brands/sujie/",
+        "/brands/bianyuanjiedian/",
+        "/brands/kexinyun/"
+      ]
+    },
+    {
+      "id": "pricing-and-coupons",
+      "name": "套餐价格与优惠码",
+      "pillarUrl": "/pricing/",
+      "supportingUrls": [
+        "/pricing/monthly/",
+        "/pricing/annual/",
+        "/pricing/one-time/",
+        "/coupons/"
+      ]
+    },
+    {
+      "id": "clients-and-platforms",
+      "name": "客户端百科与操作系统指南",
+      "pillarUrl": "/clients/",
+      "supportingUrls": [
+        "/platforms/windows/",
+        "/platforms/macos/",
+        "/platforms/linux/",
+        "/platforms/android/",
+        "/platforms/ios/",
+        "/clients/clash/",
+        "/clients/clash-verge/",
+        "/clients/clash-verge-rev/",
+        "/clients/clash-for-windows/",
+        "/clients/mihomo/",
+        "/clients/shadowrocket/",
+        "/clients/quantumult-x/",
+        "/clients/stash/",
+        "/clients/v2rayn/",
+        "/clients/v2rayng/",
+        "/clients/sing-box/"
+      ]
+    },
+    {
+      "id": "network-ip-protocols",
+      "name": "线路、IP 类型与协议百科",
+      "pillarUrl": "/network/",
+      "supportingUrls": [
+        "/network/relay/",
+        "/network/bgp/",
+        "/network/direct/",
+        "/network/iplc-iepl/",
+        "/ip/",
+        "/ip/native/",
+        "/ip/home-broadband/",
+        "/ip/residential/",
+        "/protocols/",
+        "/protocols/ss/",
+        "/protocols/ssr/",
+        "/protocols/v2ray/",
+        "/protocols/trojan/"
+      ]
+    },
+    {
+      "id": "guides-and-news",
+      "name": "新手教程、排障与行业情报",
+      "pillarUrl": "/guides/",
+      "supportingUrls": [
+        "/troubleshooting/",
+        "/news/"
+      ]
+    }
+  ]
+}

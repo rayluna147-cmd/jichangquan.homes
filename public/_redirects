@@ -1,0 +1,4 @@
+# Cloudflare Pages Redirects
+# Format: /old-path /new-path 301
+/index.html / 301
+/recommend/ /rankings/ 301

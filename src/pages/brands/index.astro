@@ -1,0 +1,96 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEditorialBrands } from '../../utils/brands';
+import CouponCopy from '../../components/CouponCopy.astro';
+
+const brands = getEditorialBrands();
+---
+
+<BaseLayout
+  title="全部机场品牌数据库｜基础资料、套餐价格与核验状态 - 机场圈"
+  description="浏览机场圈品牌数据库，查看光年梯、极连云、快狸、速界、边缘节点、可信云等机场品牌的月付价格、月流量、优惠码与核验状态。"
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>品牌中心</span></nav>
+      <span class="eyebrow">BRAND DATABASE · 品牌中心</span>
+      <h1 style="font-size:clamp(30px, 4vw, 46px); margin:10px 0 14px;">全部机场品牌档案</h1>
+      <p style="max-width:720px; color:var(--jcq-muted); margin:0 0 32px;">
+        所有品牌均从统一品牌数据库动态生成。未完成独立实测的线路、节点与协议字段明确标注为暂未核验。
+      </p>
+
+      <div class="brands-list">
+        {brands.map((b) => (
+          <article class="brand-archive-item">
+            <div class="ba-left">
+              <img src={b.logo} alt={`${b.name} 品牌标识`} width="52" height="52" style="border-radius:10px;" />
+              <div>
+                <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                  <h2 style="margin:0; font-size:22px;"><a href={`/brands/${b.slug}/`} style="color:var(--jcq-ink);">{b.name}</a></h2>
+                  <span class="tag tag-cobalt mono">编辑推荐 #{b.displayRank}</span>
+                </div>
+                <p style="margin:8px 0 0; font-size:15px; color:var(--jcq-muted);">{b.description}</p>
+              </div>
+            </div>
+
+            <div class="ba-right">
+              <div class="ba-nums mono">
+                <span>¥{b.primaryPlan?.originalPrice}/月</span>
+                <span>{b.primaryPlan?.monthlyTraffic}GB</span>
+                <span>¥{b.pricePerGb?.toFixed(2)}/GB</span>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+                <CouponCopy code={b.couponCode} brandName={b.name} />
+                <a href={`/brands/${b.slug}/`} class="btn btn-secondary btn-sm">品牌档案</a>
+                <a href={`/reviews/${b.slug}/`} class="btn btn-secondary btn-sm">深度评测</a>
+                <a href={b.registrationUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-primary btn-sm">推广入口 ↗</a>
+              </div>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .brands-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+  }
+  .brand-archive-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 24px;
+    flex-wrap: wrap;
+    padding: 24px;
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-md);
+  }
+  .ba-left {
+    display: flex;
+    gap: 16px;
+    align-items: flex-start;
+    max-width: 640px;
+  }
+  .ba-right {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 12px;
+  }
+  .ba-nums {
+    display: flex;
+    gap: 16px;
+    font-weight: 700;
+    font-size: 16px;
+  }
+  @media (max-width: 900px) {
+    .ba-right {
+      align-items: flex-start;
+    }
+  }
+</style>

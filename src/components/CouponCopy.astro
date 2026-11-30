@@ -1,0 +1,94 @@
+---
+export interface Props {
+  code: string;
+  brandName?: string;
+  variant?: 'light' | 'dark';
+}
+
+const { code, brandName = '', variant = 'light' } = Astro.props;
+---
+
+<button
+  type="button"
+  class={`coupon-copy-btn ${variant === 'dark' ? 'is-dark' : ''}`}
+  data-coupon-code={code}
+  aria-label={`复制${brandName}优惠码 ${code}`}
+>
+  <span class="coupon-label">优惠码</span>
+  <code class="coupon-code mono">{code}</code>
+  <span class="coupon-status">复制</span>
+</button>
+
+<style>
+  .coupon-copy-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 6px 12px;
+    border-radius: var(--jcq-radius-pill);
+    border: 1px dashed var(--jcq-border);
+    background: var(--jcq-paper);
+    color: var(--jcq-ink);
+    font-size: 13px;
+    cursor: pointer;
+    transition: border-color 0.16s ease, background-color 0.16s ease;
+  }
+
+  .coupon-copy-btn:hover {
+    border-color: var(--jcq-cobalt);
+  }
+
+  .coupon-copy-btn.is-dark {
+    background: rgba(255, 255, 255, 0.12);
+    border-color: rgba(255, 255, 255, 0.35);
+    color: var(--jcq-white);
+  }
+
+  .coupon-copy-btn.is-dark:hover {
+    border-color: var(--jcq-white);
+    background: rgba(255, 255, 255, 0.2);
+  }
+
+  .coupon-label {
+    font-size: 11px;
+    opacity: 0.75;
+  }
+
+  .coupon-code {
+    font-weight: 700;
+    letter-spacing: 0.04em;
+  }
+
+  .coupon-status {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--jcq-cobalt);
+  }
+
+  .coupon-copy-btn.is-dark .coupon-status {
+    color: var(--jcq-white);
+    text-decoration: underline;
+  }
+</style>
+
+<script>
+  document.addEventListener('click', async (e) => {
+    const btn = (e.target as HTMLElement).closest<HTMLButtonElement>('.coupon-copy-btn');
+    if (!btn) return;
+    const code = btn.dataset.couponCode;
+    if (!code) return;
+    try {
+      await navigator.clipboard.writeText(code);
+      const status = btn.querySelector('.coupon-status');
+      if (status) {
+        const orig = status.textContent;
+        status.textContent = '已复制';
+        setTimeout(() => {
+          status.textContent = orig;
+        }, 1800);
+      }
+    } catch {
+      // Fallback
+    }
+  });
+</script>

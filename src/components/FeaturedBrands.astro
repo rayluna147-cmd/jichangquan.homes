@@ -1,0 +1,351 @@
+---
+import { getEditorialBrands } from '../utils/brands';
+import { RANKING_CONFIG } from '../data/rankings/index';
+import CouponCopy from './CouponCopy.astro';
+
+const brands = getEditorialBrands(RANKING_CONFIG.featuredLimit);
+const topBrand = brands[0];
+const otherBrands = brands.slice(1);
+---
+
+<section class="section section-cobalt" id="the-selection">
+  <div class="container">
+    <div class="selection-header">
+      <div>
+        <span class="eyebrow selection-eyebrow">THE SELECTION · 本期精选机场</span>
+        <h2 class="selection-title">编辑推荐品牌展台</h2>
+      </div>
+      <div class="selection-meta">
+        <span class="selection-badge">{RANKING_CONFIG.disclosureLabel}</span>
+        <p class="selection-note">
+          以下顺序为本站运营者指定推广推荐顺序，不代表独立网络测速排名。含推广链接，通过链接注册可能为本站带来佣金。
+        </p>
+      </div>
+    </div>
+
+    {topBrand && (
+      <article class="spotlight-brand">
+        <div class="spotlight-left">
+          <div class="spotlight-rank-row">
+            <span class="rank-pill mono">NO.01 · 本期首推</span>
+            <img src={topBrand.logo} alt={`${topBrand.name} 品牌标识`} width="52" height="52" class="brand-logo" />
+          </div>
+          <h3 class="spotlight-name">{topBrand.name}</h3>
+          <p class="spotlight-reason">{topBrand.recommendationReason}</p>
+          <div class="spotlight-coupon">
+            <CouponCopy code={topBrand.couponCode} brandName={topBrand.name} variant="dark" />
+            <span class="coupon-disclaimer">实际优惠力度、适用套餐与有效期以服务商结算页面为准</span>
+          </div>
+        </div>
+
+        <div class="spotlight-right">
+          <div class="spotlight-metrics">
+            <div class="metric">
+              <span class="metric-label">折前月付</span>
+              <span class="metric-value mono">¥{topBrand.primaryPlan?.originalPrice}</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">每月流量</span>
+              <span class="metric-value mono">{topBrand.primaryPlan?.monthlyTraffic}GB</span>
+            </div>
+            <div class="metric">
+              <span class="metric-label">折前每 GB</span>
+              <span class="metric-value mono">¥{topBrand.pricePerGb?.toFixed(2)}</span>
+            </div>
+          </div>
+
+          <div class="spotlight-actions">
+            <a
+              href={topBrand.registrationUrl}
+              target="_blank"
+              rel="nofollow sponsored noopener noreferrer"
+              class="btn btn-white"
+            >
+              前往{topBrand.name}推广入口 ↗
+            </a>
+            <a href={`/reviews/${topBrand.slug}/`} class="btn btn-outline-white">
+              查看完整评测
+            </a>
+          </div>
+        </div>
+      </article>
+    )}
+
+    <div class="other-brands-list">
+      {otherBrands.map((brand, idx) => (
+        <article class="brand-row">
+          <div class="brand-row-id">
+            <span class="row-rank mono">0{idx + 2}</span>
+            <img src={brand.logo} alt={`${brand.name} 品牌标识`} width="44" height="44" class="brand-logo" loading="lazy" />
+            <div>
+              <h3 class="row-name">{brand.name}</h3>
+              <p class="row-reason">{brand.recommendationReason}</p>
+            </div>
+          </div>
+
+          <div class="brand-row-stats mono">
+            <div>
+              <span class="stat-k">折前月付</span>
+              <span class="stat-v">¥{brand.primaryPlan?.originalPrice}</span>
+            </div>
+            <div>
+              <span class="stat-k">月流量</span>
+              <span class="stat-v">{brand.primaryPlan?.monthlyTraffic}GB</span>
+            </div>
+            <div>
+              <span class="stat-k">每 GB</span>
+              <span class="stat-v">¥{brand.pricePerGb?.toFixed(2)}</span>
+            </div>
+          </div>
+
+          <div class="brand-row-actions">
+            <CouponCopy code={brand.couponCode} brandName={brand.name} variant="dark" />
+            <div class="row-btns">
+              <a href={`/reviews/${brand.slug}/`} class="btn btn-outline-white btn-sm">查看评测</a>
+              <a
+                href={brand.registrationUrl}
+                target="_blank"
+                rel="nofollow sponsored noopener noreferrer"
+                class="btn btn-white btn-sm"
+              >
+                推广入口 ↗
+              </a>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+
+    <div class="selection-footer">
+      <a href="/rankings/" class="btn btn-outline-white">查看完整双轨排行榜（含客观价格排序） →</a>
+    </div>
+  </div>
+</section>
+
+<style>
+  .selection-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    gap: 24px;
+    flex-wrap: wrap;
+    margin-bottom: 36px;
+  }
+
+  .selection-eyebrow {
+    color: rgba(255, 255, 255, 0.72);
+  }
+
+  .selection-title {
+    font-size: clamp(28px, 3.2vw, 40px);
+    margin: 8px 0 0;
+  }
+
+  .selection-meta {
+    max-width: 480px;
+  }
+
+  .selection-badge {
+    display: inline-block;
+    font-size: 12px;
+    padding: 4px 12px;
+    border-radius: var(--jcq-radius-pill);
+    background: rgba(255, 255, 255, 0.14);
+    color: var(--jcq-white);
+    margin-bottom: 8px;
+  }
+
+  .selection-note {
+    font-size: 13px;
+    color: rgba(255, 255, 255, 0.78);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .spotlight-brand {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    gap: 32px;
+    padding: 36px;
+    border-radius: var(--jcq-radius-md);
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.22);
+    margin-bottom: 24px;
+  }
+
+  .spotlight-rank-row {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: 14px;
+  }
+
+  .rank-pill {
+    font-size: 12px;
+    font-weight: 700;
+    padding: 4px 12px;
+    background: var(--jcq-white);
+    color: var(--jcq-cobalt);
+    border-radius: var(--jcq-radius-pill);
+  }
+
+  .brand-logo {
+    border-radius: 10px;
+    flex-shrink: 0;
+  }
+
+  .spotlight-name {
+    font-size: clamp(28px, 3vw, 38px);
+    margin: 0 0 12px;
+  }
+
+  .spotlight-reason {
+    font-size: 16px;
+    color: rgba(255, 255, 255, 0.9);
+    margin: 0 0 20px;
+    line-height: 1.75;
+  }
+
+  .spotlight-coupon {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+  }
+
+  .coupon-disclaimer {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+  }
+
+  .spotlight-right {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    gap: 24px;
+    border-left: 1px solid rgba(255, 255, 255, 0.18);
+    padding-left: 32px;
+  }
+
+  .spotlight-metrics {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 16px;
+  }
+
+  .metric-label {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.7);
+    margin-bottom: 4px;
+  }
+
+  .metric-value {
+    font-size: 26px;
+    font-weight: 700;
+    color: var(--jcq-white);
+  }
+
+  .spotlight-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .other-brands-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .brand-row {
+    display: grid;
+    grid-template-columns: 1.6fr 0.9fr 1fr;
+    align-items: center;
+    gap: 24px;
+    padding: 22px 0;
+    border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .brand-row-id {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+  }
+
+  .row-rank {
+    font-size: 14px;
+    font-weight: 700;
+    color: rgba(255, 255, 255, 0.6);
+    padding-top: 4px;
+  }
+
+  .row-name {
+    font-size: 20px;
+    margin: 0 0 6px;
+  }
+
+  .row-reason {
+    font-size: 14px;
+    color: rgba(255, 255, 255, 0.82);
+    margin: 0;
+    line-height: 1.6;
+  }
+
+  .brand-row-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+
+  .stat-k {
+    display: block;
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.65);
+  }
+
+  .stat-v {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--jcq-white);
+  }
+
+  .brand-row-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    gap: 10px;
+  }
+
+  .row-btns {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+  }
+
+  .selection-footer {
+    margin-top: 32px;
+    display: flex;
+    justify-content: flex-end;
+  }
+
+  @media (max-width: 960px) {
+    .spotlight-brand {
+      grid-template-columns: 1fr;
+      padding: 24px;
+    }
+    .spotlight-right {
+      border-left: none;
+      border-top: 1px solid rgba(255, 255, 255, 0.18);
+      padding-left: 0;
+      padding-top: 20px;
+    }
+    .brand-row {
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+    .brand-row-actions {
+      align-items: flex-start;
+    }
+  }
+</style>

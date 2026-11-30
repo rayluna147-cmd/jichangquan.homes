@@ -1,0 +1,83 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLIENTS } from '../../data/clients/index';
+
+const activeClients = CLIENTS.filter((c) => c.maintenanceStatus === 'active');
+const historicalClients = CLIENTS.filter((c) => c.maintenanceStatus !== 'active');
+---
+
+<BaseLayout
+  title="机场客户端百科｜Clash Verge Rev、小火箭、v2rayN、sing-box 全平台目录 - 机场圈"
+  description="机场圈客户端百科：严格区分当前活跃维护的代理客户端与已停更历史项目，覆盖 Windows、macOS、Linux、Android 与 iOS 五大系统。"
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>客户端百科</span></nav>
+      <span class="eyebrow">CLIENT ENCYCLOPEDIA · 客户端百科</span>
+      <h1 style="font-size:clamp(30px, 4vw, 46px); margin:10px 0 14px;">全平台代理客户端目录</h1>
+      <p style="max-width:740px; color:var(--jcq-muted); margin:0 0 24px;">
+        本站仅整理正规、可核验的官方开源或商店渠道软件，明确区分当前活跃维护项目与已停止维护的历史项目，不提供来源不明的安装包。
+      </p>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-bottom:32px;">
+        <a href="/platforms/windows/" class="btn btn-secondary btn-sm">Windows 专题</a>
+        <a href="/platforms/macos/" class="btn btn-secondary btn-sm">macOS 专题</a>
+        <a href="/platforms/linux/" class="btn btn-secondary btn-sm">Linux 专题</a>
+        <a href="/platforms/android/" class="btn btn-secondary btn-sm">Android 专题</a>
+        <a href="/platforms/ios/" class="btn btn-secondary btn-sm">iOS 专题</a>
+      </div>
+
+      <h2 style="font-size:24px; margin-bottom:16px;">当前活跃维护客户端</h2>
+      <div class="table-wrap" style="margin-bottom:40px;">
+        <table class="jcq-table">
+          <thead>
+            <tr>
+              <th>软件名称</th>
+              <th>支持平台</th>
+              <th>核心 / 内核</th>
+              <th>授权与价格</th>
+              <th>维护状态</th>
+              <th>详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {activeClients.map((c) => (
+              <tr>
+                <td><strong>{c.name}</strong></td>
+                <td>{c.platforms.join(' / ')}</td>
+                <td class="mono" style="font-size:13px;">{c.core}</td>
+                <td>{c.price}</td>
+                <td><span class="tag tag-cobalt">活跃维护</span></td>
+                <td><a href={`/clients/${c.slug}/`} style="font-weight:700;">查看词条 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      <h2 style="font-size:24px; margin-bottom:16px;">历史与已停更项目（不建议作为默认首选）</h2>
+      <div class="table-wrap">
+        <table class="jcq-table">
+          <thead>
+            <tr>
+              <th>软件名称</th>
+              <th>原支持平台</th>
+              <th>状态说明</th>
+              <th>详情与替代建议</th>
+            </tr>
+          </thead>
+          <tbody>
+            {historicalClients.map((c) => (
+              <tr>
+                <td><strong>{c.name}</strong></td>
+                <td>{c.platforms.join(' / ')}</td>
+                <td><span class="tag">已停更 / 历史</span></td>
+                <td><a href={`/clients/${c.slug}/`}>查看迁移建议 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

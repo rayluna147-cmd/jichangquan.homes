@@ -1,0 +1,7 @@
+主题领域,现有搜索结果缺口,用户真实痛点,机场圈填补方案,目标URL,优先级
+榜单透明度,编辑推广顺序与实测排名混为一谈,无法分辨哪些是广告哪些是价格优势,双轨榜单：编辑推广推荐榜与客观套餐价格/每GB成本排序独立展示,/rankings/,P0
+套餐成本计算,只写月付总价不算每GB单价与周期差异,不知道50GB/60GB/100GB/120GB哪个划算,全站套餐价格表+交互式机场选购助手自动计算折前每GB成本,/pricing/,P0
+客户端演进,仍推荐已停更的Clash for Windows,新手下载到仿冒或过时客户端,客户端百科严格区分在维护项目(Clash Verge Rev/Mihomo/sing-box)与历史项目,/clients/,P0
+Linux生态,多数站点忽略Linux客户端与拼写变体(liunx),Linux/Ubuntu/Debian用户找不到清晰指南,独立Linux专题页覆盖Clash Verge Rev与sing-box兼容说明,/platforms/linux/,P1
+线路与IP概念,混淆中转/BGP/IPLC与原生IP/住宅IP/家宽IP,被营销术语误导高价购入不需要的服务,独立线路、IP、协议三大百科清晰界定技术边界,/network/,P1
+证据与核验,无证据编造晚高峰测速与解锁结论,购买后体验与宣传严重不符,建立证据来源分级(A-E)并明确标注暂未核验字段,/methodology/,P0

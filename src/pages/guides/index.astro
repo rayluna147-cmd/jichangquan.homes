@@ -1,0 +1,50 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getCollection } from 'astro:content';
+
+const guides = await getCollection('guides', ({ data }) => !data.draft);
+const articles = await getCollection('articles', ({ data }) => !data.draft);
+---
+
+<BaseLayout
+  title="机场新手教程与知识库｜订阅入门、选购与排障 - 机场圈"
+  description="机场圈教程与知识库：涵盖新手第一次购买机场、订阅导入、常见连接故障排查、网络线路与协议基础知识。"
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>教程与知识</span></nav>
+      <span class="eyebrow">GUIDES & KNOWLEDGE · 教程与知识</span>
+      <h1 style="font-size:clamp(30px, 4vw, 46px); margin:10px 0 14px;">新手教程与深度专题</h1>
+
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin:20px 0 32px;">
+        <a href="/troubleshooting/" class="btn btn-secondary btn-sm">常见故障排查</a>
+        <a href="/network/" class="btn btn-secondary btn-sm">网络线路百科</a>
+        <a href="/ip/" class="btn btn-secondary btn-sm">IP 类型知识库</a>
+        <a href="/protocols/" class="btn btn-secondary btn-sm">网络协议百科</a>
+      </div>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(300px, 1fr)); gap:18px;">
+        {guides.map((g) => (
+          <article style="background:var(--jcq-white); border:1px solid var(--jcq-border); border-radius:var(--jcq-radius-md); padding:22px;">
+            <span class="tag tag-cobalt">{g.data.category}</span>
+            <h2 style="font-size:19px; margin:10px 0 8px;">
+              <a href={`/guides/${g.id}/`} style="color:var(--jcq-ink);">{g.data.title}</a>
+            </h2>
+            <p style="font-size:14px; color:var(--jcq-muted); margin:0 0 14px;">{g.data.description}</p>
+            <a href={`/guides/${g.id}/`} style="font-size:14px; font-weight:700;">阅读全文 →</a>
+          </article>
+        ))}
+        {articles.map((a) => (
+          <article style="background:var(--jcq-white); border:1px solid var(--jcq-border); border-radius:var(--jcq-radius-md); padding:22px;">
+            <span class="tag">{a.data.category}</span>
+            <h2 style="font-size:19px; margin:10px 0 8px;">
+              <a href={a.data.canonicalPath ?? `/guides/${a.id}/`} style="color:var(--jcq-ink);">{a.data.title}</a>
+            </h2>
+            <p style="font-size:14px; color:var(--jcq-muted); margin:0 0 14px;">{a.data.description}</p>
+            <a href={a.data.canonicalPath ?? `/guides/${a.id}/`} style="font-size:14px; font-weight:700;">进入专题 →</a>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+</BaseLayout>

@@ -1,0 +1,113 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLIENTS } from '../../data/clients/index';
+
+export function getStaticPaths() {
+  const platforms = [
+    {
+      slug: 'windows',
+      key: 'Windows' as const,
+      title: 'Windows 机场客户端推荐完整指南',
+      desc: '整理 Windows 平台活跃维护的代理客户端（Clash Verge Rev、v2rayN、FlClash、sing-box），并说明 Clash for Windows 停更后的迁移方案。',
+      intro: 'Windows 是桌面端机场客户端生态最丰富的操作系统。在原版 Clash for Windows 停止维护后，当前主流选择已转向基于 Mihomo 内核的 Clash Verge Rev 以及支持多内核切换的 v2rayN。'
+    },
+    {
+      slug: 'macos',
+      key: 'macOS' as const,
+      title: 'Mac 机场客户端推荐完整指南',
+      desc: '涵盖 macOS（Apple Silicon 与 Intel）主流代理客户端：Clash Verge Rev、Stash、Surge 与 sing-box，对比开源免费与商业软件差异。',
+      intro: 'macOS 用户既可以选择免费开源的 Clash Verge Rev 与 sing-box，也可以在需要更精细网络调试或原生界面体验时考虑 Stash 或 Surge 等商业软件。'
+    },
+    {
+      slug: 'linux',
+      key: 'Linux' as const,
+      title: 'Linux 机场客户端完整百科（Ubuntu / Debian 通用）',
+      desc: '面向 Ubuntu、Debian、Arch 等 Linux 发行版的机场客户端指南，覆盖 Clash Verge Rev 桌面图形客户端、Mihomo 与 sing-box 命令行内核。',
+      intro: 'Linux 桌面与服务器环境对轻量、透明与可控性要求更高。图形界面推荐 Clash Verge Rev（提供 AppImage / deb / rpm 包）；无头服务器或路由器场景则推荐直接使用 Mihomo 或 sing-box 内核配合 systemd 运行。'
+    },
+    {
+      slug: 'android',
+      key: 'Android' as const,
+      title: 'Android 安卓机场客户端推荐指南',
+      desc: '整理 Android 手机与平板常用的开源代理客户端：v2rayNG、FlClash、Hiddify 与 sing-box Android，附正规获取渠道说明。',
+      intro: 'Android 端开源客户端选择成熟，v2rayNG 以轻量稳定著称；若习惯 Clash 规则订阅，FlClash 是基于 Mihomo 内核的活跃选择；Hiddify 与 sing-box 则适合需要现代协议支持的用户。'
+    },
+    {
+      slug: 'ios',
+      key: 'iOS' as const,
+      title: 'iOS / iPhone 机场客户端推荐指南',
+      desc: '对比 iOS 平台主流 App Store 客户端：Shadowrocket（小火箭）、Quantumult X、Stash 与 Surge，明确各自适用人群与价格特点。',
+      intro: 'iOS 平台客户端均需通过非中国大陆区 Apple App Store 获取。新手通常首选价格较低、协议覆盖广的 Shadowrocket（小火箭）；习惯 Clash 配置文件的用户可考虑 Stash；需要脚本重写与进阶调试的用户则可关注 Quantumult X 或 Surge。'
+    }
+  ];
+
+  return platforms.map((p) => ({
+    params: { platform: p.slug },
+    props: { platform: p }
+  }));
+}
+
+const { platform } = Astro.props;
+const matched = CLIENTS.filter((c) => c.platforms.includes(platform.key));
+const active = matched.filter((c) => c.maintenanceStatus === 'active');
+const archived = matched.filter((c) => c.maintenanceStatus !== 'active');
+---
+
+<BaseLayout title={`${platform.title} - 机场圈`} description={platform.desc}>
+  <section class="section">
+    <div class="container prose-container">
+      <nav class="breadcrumb">
+        <a href="/">首页</a><span>/</span>
+        <a href="/clients/">客户端百科</a><span>/</span>
+        <span>{platform.key}</span>
+      </nav>
+      <span class="eyebrow">PLATFORM GUIDE · {platform.key.toUpperCase()}</span>
+      <h1 style="font-size:clamp(28px, 4vw, 42px); margin:10px 0 16px;">{platform.title}</h1>
+      <p style="font-size:17px; color:var(--jcq-muted);">{platform.intro}</p>
+
+      <h2 style="margin-top:32px;">{platform.key} 活跃维护客户端列表</h2>
+      <div class="table-wrap" style="margin:16px 0 32px;">
+        <table class="jcq-table">
+          <thead>
+            <tr>
+              <th>客户端</th>
+              <th>内核</th>
+              <th>价格与授权</th>
+              <th>词条详情</th>
+            </tr>
+          </thead>
+          <tbody>
+            {active.map((c) => (
+              <tr>
+                <td><strong>{c.name}</strong></td>
+                <td class="mono" style="font-size:13px;">{c.core}</td>
+                <td>{c.price}</td>
+                <td><a href={`/clients/${c.slug}/`} style="font-weight:700;">查看详情 →</a></td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+
+      {archived.length > 0 && (
+        <div class="prose">
+          <h2>历史已停更项目提醒</h2>
+          <ul>
+            {archived.map((c) => (
+              <li>
+                <a href={`/clients/${c.slug}/`}>{c.name}</a>：{c.summary}
+              </li>
+            ))}
+          </ul>
+        </div>
+      )}
+
+      <div class="prose" style="margin-top:28px;">
+        <h2>选购机场时的系统兼容性提示</h2>
+        <p>
+          购买任何机场套餐前，请先在服务商面板或帮助文档中确认其提供的订阅格式（如 Clash / Mihomo YAML、sing-box 或通用节点链接）是否支持你的 {platform.key} 客户端。你可以结合 <a href="/rankings/">机场推荐排行榜</a> 与 <a href="/pricing/">套餐价格对比</a> 筛选合适方案。
+        </p>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

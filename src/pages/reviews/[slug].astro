@@ -1,0 +1,64 @@
+---
+import { getCollection, render } from 'astro:content';
+import ArticleLayout from '../../layouts/ArticleLayout.astro';
+import { getBrandBySlug } from '../../utils/brands';
+import CouponCopy from '../../components/CouponCopy.astro';
+
+export async function getStaticPaths() {
+  const reviews = await getCollection('reviews', ({ data }) => !data.draft);
+  return reviews.map((entry) => ({
+    params: { slug: entry.id },
+    props: { entry }
+  }));
+}
+
+const { entry } = Astro.props;
+const { Content, headings } = await render(entry);
+const brand = getBrandBySlug(entry.data.brandId);
+---
+
+<ArticleLayout
+  title={entry.data.title}
+  description={entry.data.description}
+  category={entry.data.category}
+  publishedAt={entry.data.publishedAt}
+  updatedAt={entry.data.updatedAt}
+  author={entry.data.author}
+  verificationStatus={entry.data.verificationStatus}
+  headings={headings}
+  faq={entry.data.faq}
+  breadcrumbs={[
+    { label: '首页', href: '/' },
+    { label: '品牌评测', href: '/reviews/' },
+    { label: brand?.name ?? entry.data.title }
+  ]}
+  relatedLinks={[
+    { label: '2026 机场推荐排行榜', href: '/rankings/' },
+    { label: '机场套餐价格完整对比', href: '/pricing/' },
+    { label: '品牌横向比较', href: '/comparisons/' },
+    { label: '机场优惠码大全', href: '/coupons/' }
+  ]}
+>
+  {brand && (
+    <div style="padding:20px; background:var(--jcq-white); border:1px solid var(--jcq-border); border-radius:var(--jcq-radius-md); margin-bottom:28px;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:16px;">
+        <div>
+          <div class="eyebrow">BRAND SNAPSHOT · 核心参数速览</div>
+          <div style="font-size:20px; font-weight:700; margin-top:4px;">
+            {brand.name} · 折前 ¥{brand.primaryPlan?.originalPrice}/月 · {brand.primaryPlan?.monthlyTraffic}GB（¥{brand.pricePerGb?.toFixed(2)}/GB）
+          </div>
+        </div>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center;">
+          <CouponCopy code={brand.couponCode} brandName={brand.name} />
+          <a href={brand.registrationUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-primary btn-sm">
+            推广入口 ↗
+          </a>
+        </div>
+      </div>
+      <p class="disclosure-note" style="margin:10px 0 0;">
+        含推广链接，通过此链接注册可能为本站带来佣金。实际优惠力度、适用套餐与有效期以服务商结算页面为准。
+      </p>
+    </div>
+  )}
+  <Content />
+</ArticleLayout>

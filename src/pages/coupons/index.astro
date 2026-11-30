@@ -1,0 +1,48 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { COUPONS } from '../../data/coupons/index';
+import CouponCopy from '../../components/CouponCopy.astro';
+---
+
+<BaseLayout
+  title="2026 机场优惠码大全｜一键复制与结算注意事项 - 机场圈"
+  description="整理光年梯、极连云、快狸、速界、边缘节点、可信云等机场品牌优惠码，支持一键复制并透明标注实际优惠以结算页面为准。"
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>优惠码大全</span></nav>
+      <span class="eyebrow">COUPONS · 优惠码汇总</span>
+      <h1 style="font-size:clamp(30px, 4vw, 46px); margin:10px 0 14px;">机场品牌优惠码大全</h1>
+      <p style="max-width:740px; color:var(--jcq-muted); margin:0 0 28px;">
+        以下优惠码由网站运营者提供。实际优惠力度、适用套餐与有效期以服务商结算页面为准，本站不根据优惠码字符自行推断折扣比例。
+      </p>
+
+      <div class="table-wrap">
+        <table class="jcq-table">
+          <thead>
+            <tr>
+              <th>品牌</th>
+              <th>优惠码</th>
+              <th>核验说明</th>
+              <th>更新时间</th>
+              <th>操作</th>
+            </tr>
+          </thead>
+          <tbody>
+            {COUPONS.map((c) => (
+              <tr>
+                <td><a href={`/brands/${c.brandSlug}/`} style="font-weight:700; color:var(--jcq-ink);">{c.brandName}</a></td>
+                <td><CouponCopy code={c.code} brandName={c.brandName} /></td>
+                <td style="font-size:13px; color:var(--jcq-muted);">{c.note}</td>
+                <td class="mono" style="font-size:13px;">{c.updatedAt}</td>
+                <td>
+                  <a href={c.registrationUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-primary btn-sm">前往结算 ↗</a>
+                </td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

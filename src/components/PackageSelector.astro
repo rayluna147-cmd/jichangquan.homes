@@ -1,0 +1,234 @@
+---
+import { getAllPlansWithBrands } from '../utils/brands';
+
+const allPlans = getAllPlansWithBrands().map((p) => ({
+  packageId: p.packageId,
+  brandId: p.brandId,
+  brandName: p.brand.name,
+  brandSlug: p.brand.slug,
+  packageName: p.packageName,
+  originalPrice: p.originalPrice,
+  billingCycle: p.billingCycle,
+  monthlyTraffic: p.monthlyTraffic ?? 0,
+  pricePerGb: p.pricePerGb ?? 0,
+  couponCode: p.couponCode ?? '',
+  registrationUrl: p.brand.registrationUrl,
+  verifiedPlatforms: p.brand.supportedPlatforms ?? [],
+  verifiedClients: p.brand.clientCompatibility ?? []
+}));
+---
+
+<section class="section" id="package-selector">
+  <div class="container">
+    <div class="selector-head">
+      <span class="eyebrow">DECISION TOOL · 机场选购助手</span>
+      <h2>按预算与流量筛选真实套餐</h2>
+      <p class="disclosure-note">
+        本工具仅根据已录入的折前月付价格、月流量与核验字段进行客观筛选，不会将未核验的稳定性或速度作为自动推荐依据。
+      </p>
+    </div>
+
+    <div class="selector-controls">
+      <label class="ctrl">
+        <span>每月预算上限（元）</span>
+        <select id="filter-budget">
+          <option value="999">不限预算</option>
+          <option value="15">15 元以内</option>
+          <option value="18">18 元以内</option>
+          <option value="25">25 元以内</option>
+        </select>
+      </label>
+
+      <label class="ctrl">
+        <span>最低月流量需求</span>
+        <select id="filter-traffic">
+          <option value="0">不限流量</option>
+          <option value="50">50GB 及以上</option>
+          <option value="60">60GB 及以上</option>
+          <option value="100">100GB 及以上</option>
+          <option value="120">120GB 及以上</option>
+        </select>
+      </label>
+
+      <label class="ctrl">
+        <span>计费周期</span>
+        <select id="filter-cycle">
+          <option value="all">全部已收录周期</option>
+          <option value="monthly">月付</option>
+          <option value="annual">年付</option>
+          <option value="one-time">一次性</option>
+        </select>
+      </label>
+
+      <label class="ctrl">
+        <span>设备系统（仅匹配已核验项）</span>
+        <select id="filter-os">
+          <option value="any">暂不限定（含待核验品牌）</option>
+          <option value="Windows">Windows（需已核验）</option>
+          <option value="macOS">macOS（需已核验）</option>
+          <option value="Linux">Linux（需已核验）</option>
+          <option value="Android">Android（需已核验）</option>
+          <option value="iOS">iOS（需已核验）</option>
+        </select>
+      </label>
+    </div>
+
+    <div id="selector-results" class="selector-results">
+      {allPlans.map((plan) => (
+        <div class="selector-item">
+          <div class="sel-main">
+            <strong>{plan.brandName}</strong>
+            <span class="sel-pkg">{plan.packageName}</span>
+          </div>
+          <div class="sel-nums mono">
+            <span>¥{plan.originalPrice}/月</span>
+            <span>{plan.monthlyTraffic}GB</span>
+            <span>¥{plan.pricePerGb.toFixed(2)}/GB</span>
+          </div>
+          <div class="sel-links">
+            <a href={`/brands/${plan.brandSlug}/`} class="btn btn-secondary btn-sm">品牌资料</a>
+            <a href={plan.registrationUrl} target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-primary btn-sm">推广入口 ↗</a>
+          </div>
+        </div>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script define:vars={{ allPlans }}>
+  const budgetEl = document.getElementById('filter-budget');
+  const trafficEl = document.getElementById('filter-traffic');
+  const cycleEl = document.getElementById('filter-cycle');
+  const osEl = document.getElementById('filter-os');
+  const resultsEl = document.getElementById('selector-results');
+
+  function render() {
+    if (!resultsEl) return;
+    const maxBudget = Number(budgetEl?.value || 999);
+    const minTraffic = Number(trafficEl?.value || 0);
+    const cycle = cycleEl?.value || 'all';
+    const os = osEl?.value || 'any';
+
+    const matched = allPlans
+      .filter((p) => p.originalPrice <= maxBudget)
+      .filter((p) => p.monthlyTraffic >= minTraffic)
+      .filter((p) => cycle === 'all' || p.billingCycle === cycle)
+      .filter((p) => os === 'any' || (p.verifiedPlatforms && p.verifiedPlatforms.includes(os)))
+      .sort((a, b) => a.pricePerGb - b.pricePerGb);
+
+    if (!matched.length) {
+      resultsEl.innerHTML = `<div class="selector-empty">当前筛选条件下暂无已核验的匹配套餐。提示：若选择了特定操作系统，首批品牌客户端兼容性尚未完成独立核验，本站不会自动默认支持；可先切换为“暂不限定”查看价格与流量对比。</div>`;
+      return;
+    }
+
+    resultsEl.innerHTML = matched
+      .map(
+        (plan) => `
+        <div class="selector-item">
+          <div class="sel-main">
+            <strong>${plan.brandName}</strong>
+            <span class="sel-pkg">${plan.packageName} · 优惠码 ${plan.couponCode}</span>
+          </div>
+          <div class="sel-nums mono">
+            <span>¥${plan.originalPrice}/月</span>
+            <span>${plan.monthlyTraffic}GB</span>
+            <span>¥${plan.pricePerGb.toFixed(2)}/GB</span>
+          </div>
+          <div class="sel-links">
+            <a href="/brands/${plan.brandSlug}/" class="btn btn-secondary btn-sm">品牌资料</a>
+            <a href="${plan.registrationUrl}" target="_blank" rel="nofollow sponsored noopener noreferrer" class="btn btn-primary btn-sm">推广入口 ↗</a>
+          </div>
+        </div>
+      `
+      )
+      .join('');
+  }
+
+  [budgetEl, trafficEl, cycleEl, osEl].forEach((el) => el?.addEventListener('change', render));
+</script>
+
+<style>
+  .selector-head h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin: 8px 0 10px;
+  }
+
+  .selector-controls {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+    gap: 16px;
+    padding: 20px;
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-md);
+    margin: 24px 0;
+  }
+
+  .ctrl {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--jcq-muted);
+  }
+
+  .ctrl select {
+    padding: 10px 12px;
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-sm);
+    background: var(--jcq-paper);
+    color: var(--jcq-ink);
+    font-size: 14px;
+  }
+
+  .selector-results {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  :global(.selector-item) {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    flex-wrap: wrap;
+    padding: 16px 20px;
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-md);
+  }
+
+  :global(.sel-main) {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+  }
+
+  :global(.sel-pkg) {
+    font-size: 13px;
+    color: var(--jcq-muted);
+  }
+
+  :global(.sel-nums) {
+    display: flex;
+    gap: 18px;
+    font-size: 15px;
+    font-weight: 600;
+  }
+
+  :global(.sel-links) {
+    display: flex;
+    gap: 8px;
+  }
+
+  :global(.selector-empty) {
+    padding: 24px;
+    background: var(--jcq-white);
+    border: 1px dashed var(--jcq-border);
+    border-radius: var(--jcq-radius-md);
+    color: var(--jcq-muted);
+    font-size: 14px;
+  }
+</style>

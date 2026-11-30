@@ -1,0 +1,106 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEditorialBrands } from '../../utils/brands';
+import { CLIENTS } from '../../data/clients/index';
+import { getCollection } from 'astro:content';
+
+const brands = getEditorialBrands();
+const guides = await getCollection('guides', ({ data }) => !data.draft);
+const news = await getCollection('news', ({ data }) => !data.draft);
+---
+
+<BaseLayout
+  title="网站地图 (HTML Sitemap) - 机场圈"
+  description="机场圈完整公开页面索引，涵盖机场推荐专题、品牌档案、深度评测、套餐价格、客户端百科、操作系统指南、线路协议百科与行业情报。"
+>
+  <section class="section">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>网站地图</span></nav>
+      <span class="eyebrow">HTML SITEMAP · 网站地图</span>
+      <h1 style="font-size:clamp(28px, 4vw, 42px); margin:10px 0 28px;">机场圈全站页面索引</h1>
+
+      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:32px;">
+        <div>
+          <h2>核心推荐与价格</h2>
+          <ul>
+            <li><a href="/">首页（机场推荐）</a></li>
+            <li><a href="/rankings/">机场推荐排行榜</a></li>
+            <li><a href="/ladder/">梯子推荐指南</a></li>
+            <li><a href="/recommend/value/">性价比机场</a></li>
+            <li><a href="/recommend/budget/">便宜机场推荐</a></li>
+            <li><a href="/recommend/stable/">稳定机场判断方法</a></li>
+            <li><a href="/recommend/monthly/">月付机场推荐</a></li>
+            <li><a href="/recommend/annual/">年付机场分析</a></li>
+            <li><a href="/recommend/beginner/">新手机场推荐</a></li>
+            <li><a href="/pricing/">套餐价格总览</a></li>
+            <li><a href="/pricing/monthly/">月付套餐</a></li>
+            <li><a href="/pricing/annual/">年付套餐</a></li>
+            <li><a href="/pricing/one-time/">一次性套餐</a></li>
+            <li><a href="/coupons/">优惠码大全</a></li>
+            <li><a href="/comparisons/">品牌横向比较</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h2>品牌档案与深度评测</h2>
+          <ul>
+            <li><a href="/brands/">全部品牌数据库</a></li>
+            <li><a href="/reviews/">全部品牌评测</a></li>
+            {brands.map((b) => (
+              <li>
+                <a href={`/brands/${b.slug}/`}>{b.name}档案</a> · <a href={`/reviews/${b.slug}/`}>{b.name}测评</a>
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2>系统与客户端百科</h2>
+          <ul>
+            <li><a href="/clients/">客户端百科总览</a></li>
+            <li><a href="/platforms/windows/">Windows 客户端</a></li>
+            <li><a href="/platforms/macos/">macOS 客户端</a></li>
+            <li><a href="/platforms/linux/">Linux 客户端</a></li>
+            <li><a href="/platforms/android/">Android 客户端</a></li>
+            <li><a href="/platforms/ios/">iOS 客户端</a></li>
+            {CLIENTS.map((c) => (
+              <li><a href={`/clients/${c.slug}/`}>{c.name}</a></li>
+            ))}
+          </ul>
+        </div>
+
+        <div>
+          <h2>线路、IP、协议与规范</h2>
+          <ul>
+            <li><a href="/network/">线路百科总览</a></li>
+            <li><a href="/network/relay/">中转机场</a></li>
+            <li><a href="/network/bgp/">BGP 机场</a></li>
+            <li><a href="/network/direct/">直连机场</a></li>
+            <li><a href="/network/iplc-iepl/">IPLC / IEPL 专线</a></li>
+            <li><a href="/ip/">IP 类型总览</a></li>
+            <li><a href="/ip/native/">原生 IP</a></li>
+            <li><a href="/ip/home-broadband/">家宽 IP</a></li>
+            <li><a href="/ip/residential/">住宅 IP</a></li>
+            <li><a href="/protocols/">协议百科总览</a></li>
+            <li><a href="/protocols/ss/">SS 协议</a></li>
+            <li><a href="/protocols/ssr/">SSR 协议</a></li>
+            <li><a href="/protocols/v2ray/">V2Ray 生态</a></li>
+            <li><a href="/protocols/trojan/">Trojan 协议</a></li>
+            <li><a href="/guides/">新手教程中心</a></li>
+            <li><a href="/troubleshooting/">常见故障排查</a></li>
+            {guides.map((g) => <li><a href={`/guides/${g.id}/`}>{g.data.title}</a></li>)}
+            <li><a href="/news/">机场情报</a></li>
+            {news.map((n) => <li><a href={`/news/${n.id}/`}>{n.data.title}</a></li>)}
+            <li><a href="/about/">关于机场圈</a></li>
+            <li><a href="/editorial-policy/">编辑原则</a></li>
+            <li><a href="/methodology/">评测方法</a></li>
+            <li><a href="/disclosure/">推广披露</a></li>
+            <li><a href="/privacy/">隐私政策</a></li>
+            <li><a href="/terms/">使用条款</a></li>
+            <li><a href="/contact/">联系方式</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

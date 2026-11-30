@@ -1,0 +1,58 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { getEditorialBrands } from '../../utils/brands';
+
+const brands = getEditorialBrands();
+---
+
+<BaseLayout
+  title="机场品牌横向比较｜同价位与同流量档位对比 - 机场圈"
+  description="将首批六个机场品牌按 15 元入门档、18 元高容量档与 100GB 容量档进行横向客观对比，清晰呈现每 GB 单位流量成本差异。"
+>
+  <section class="section">
+    <div class="container prose-container">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><a href="/brands/">品牌中心</a><span>/</span><span>品牌横向比较</span></nav>
+      <span class="eyebrow">COMPARISONS · 横向对比</span>
+      <h1 style="font-size:clamp(28px, 4vw, 42px); margin:10px 0 16px;">机场品牌横向比较</h1>
+      <div class="prose">
+        <p>
+          在选择机场套餐时，单纯看月付总价容易忽略流量容量差异。下面基于目前运营者提供的六个基础月付套餐，按<strong>相同价格档位</strong>和<strong>相同流量档位</strong>进行客观对比。
+        </p>
+
+        <h2>一、15 元入门月付档：快狸 vs 速界 vs 可信云</h2>
+        <p>
+          三者折前月付均为 15 元。其中<strong>可信云</strong>提供 60GB 月流量（折前每 GB 0.25 元），比<strong>快狸</strong>和<strong>速界</strong>（均为 50GB，折前每 GB 0.30 元）多出 10GB 容量。快狸与速界在当前已知参数上完全一致，编辑推荐顺序（第 3 与第 4）不代表两者之间存在已核验的性能差距。
+        </p>
+
+        <h2>二、18 元高性价比档：光年梯 vs 极连云</h2>
+        <p>
+          两者折前月付均为 18 元。<strong>光年梯</strong>提供 120GB 月流量（折前每 GB 0.15 元），<strong>极连云</strong>提供 100GB 月流量（折前每 GB 0.18 元）。在账面容量与单位流量成本上，光年梯多出 20GB 流量，这也是其位列本期编辑推荐第 1 位的主要数据依据。
+        </p>
+
+        <h2>三、100GB 容量档：极连云 vs 边缘节点</h2>
+        <p>
+          两者均提供 100GB 月流量。<strong>极连云</strong>折前月付 18 元（0.18 元/GB），<strong>边缘节点</strong>折前月付 25 元（0.25 元/GB），折前价差为 7 元。在缺乏已核验的线路规格或独立测速证据前，建议用户在结算前核对优惠码折后价及节点说明。
+        </p>
+
+        <h2>四、全品牌参数速览</h2>
+        <table>
+          <thead>
+            <tr><th>品牌</th><th>编辑顺序</th><th>折前月付</th><th>月流量</th><th>折前每GB</th><th>优惠码</th></tr>
+          </thead>
+          <tbody>
+            {brands.map((b) => (
+              <tr>
+                <td><a href={`/reviews/${b.slug}/`}>{b.name}</a></td>
+                <td class="mono">#{b.displayRank}</td>
+                <td class="mono">¥{b.primaryPlan?.originalPrice}</td>
+                <td class="mono">{b.primaryPlan?.monthlyTraffic}GB</td>
+                <td class="mono">¥{b.pricePerGb?.toFixed(2)}</td>
+                <td class="mono">{b.couponCode}</td>
+              </tr>
+            ))}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

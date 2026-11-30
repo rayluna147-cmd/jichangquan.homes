@@ -1,0 +1,196 @@
+<dialog id="jcq-search-dialog" class="search-dialog" aria-label="全站搜索">
+  <div class="search-modal">
+    <div class="search-header">
+      <span class="eyebrow">SEARCH AIRPORT CIRCLE</span>
+      <button type="button" id="close-search-btn" class="close-btn" aria-label="关闭搜索">ESC</button>
+    </div>
+    <div id="pagefind-container">
+      <input
+        type="search"
+        id="jcq-search-input"
+        class="search-input"
+        placeholder="搜索机场品牌、Clash、小火箭、Linux、15元套餐、优惠码..."
+        autocomplete="off"
+      />
+      <div id="jcq-search-results" class="search-results">
+        <p class="search-hint">输入关键词即可检索全站品牌、套餐、客户端百科与深度文章。</p>
+      </div>
+    </div>
+  </div>
+</dialog>
+
+<style>
+  .search-dialog {
+    padding: 0;
+    border: none;
+    background: transparent;
+    max-width: 680px;
+    width: calc(100% - 32px);
+    margin: 8vh auto auto;
+  }
+
+  .search-dialog::backdrop {
+    background: rgba(24, 25, 27, 0.55);
+  }
+
+  .search-modal {
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-md);
+    padding: 20px;
+  }
+
+  .search-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 12px;
+  }
+
+  .close-btn {
+    font-family: var(--jcq-font-mono);
+    font-size: 12px;
+    padding: 4px 10px;
+    border: 1px solid var(--jcq-border);
+    background: var(--jcq-paper);
+    border-radius: 4px;
+    cursor: pointer;
+  }
+
+  .search-input {
+    width: 100%;
+    padding: 14px 16px;
+    font-size: 16px;
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-sm);
+    background: var(--jcq-paper);
+    color: var(--jcq-ink);
+  }
+
+  .search-results {
+    margin-top: 16px;
+    max-height: 55vh;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .search-hint {
+    font-size: 14px;
+    color: var(--jcq-muted);
+    margin: 8px 0;
+  }
+
+  :global(.pf-result-item) {
+    display: block;
+    padding: 12px 14px;
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-sm);
+    color: var(--jcq-ink);
+  }
+
+  :global(.pf-result-item:hover) {
+    border-color: var(--jcq-cobalt);
+    background: var(--jcq-paper);
+  }
+
+  :global(.pf-result-title) {
+    font-weight: 700;
+    font-size: 15px;
+    color: var(--jcq-cobalt);
+    margin-bottom: 4px;
+  }
+
+  :global(.pf-result-excerpt) {
+    font-size: 13px;
+    color: var(--jcq-muted);
+    line-height: 1.5;
+  }
+</style>
+
+<script>
+  const dialog = document.getElementById('jcq-search-dialog') as HTMLDialogElement | null;
+  const openBtn = document.getElementById('open-search-btn');
+  const closeBtn = document.getElementById('close-search-btn');
+  const input = document.getElementById('jcq-search-input') as HTMLInputElement | null;
+  const resultsEl = document.getElementById('jcq-search-results');
+
+  let pagefind: any = null;
+
+  async function initPagefind() {
+    if (pagefind) return pagefind;
+    try {
+      const pfPath = '/pagefind/pagefind.js';
+      pagefind = await import(/* @vite-ignore */ pfPath);
+      await pagefind.init();
+    } catch {
+      pagefind = null;
+    }
+    return pagefind;
+  }
+
+  function openSearch(initialQuery = '') {
+    if (!dialog) return;
+    dialog.showModal();
+    if (input) {
+      if (initialQuery) input.value = initialQuery;
+      input.focus();
+      if (initialQuery) runSearch(initialQuery);
+    }
+    initPagefind();
+  }
+
+  async function runSearch(query: string) {
+    if (!resultsEl) return;
+    const q = query.trim();
+    if (!q) {
+      resultsEl.innerHTML = '<p class="search-hint">输入关键词即可检索全站品牌、套餐、客户端百科与深度文章。</p>';
+      return;
+    }
+    const pf = await initPagefind();
+    if (!pf) {
+      resultsEl.innerHTML = '<p class="search-hint">本地开发模式下需先执行 npm run build 生成 Pagefind 索引。</p>';
+      return;
+    }
+    const search = await pf.search(q);
+    if (!search.results.length) {
+      resultsEl.innerHTML = '<p class="search-hint">未找到匹配结果，请尝试更换关键词（如：光年梯、Clash、15元、Linux）。</p>';
+      return;
+    }
+    const items = await Promise.all(search.results.slice(0, 10).map((r: any) => r.data()));
+    resultsEl.innerHTML = items
+      .map(
+        (item: any) => `
+          <a class="pf-result-item" href="${item.url}">
+            <div class="pf-result-title">${item.meta?.title || item.url}</div>
+            <div class="pf-result-excerpt">${item.excerpt || ''}</div>
+          </a>
+        `
+      )
+      .join('');
+  }
+
+  openBtn?.addEventListener('click', () => openSearch());
+  closeBtn?.addEventListener('click', () => dialog?.close());
+
+  document.addEventListener('keydown', (e) => {
+    if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'k') {
+      e.preventDefault();
+      openSearch();
+    }
+  });
+
+  dialog?.addEventListener('click', (e) => {
+    if (e.target === dialog) dialog.close();
+  });
+
+  input?.addEventListener('input', (e) => {
+    runSearch((e.target as HTMLInputElement).value);
+  });
+
+  // Allow hero search form to trigger dialog
+  window.addEventListener('jcq:open-search', ((e: CustomEvent) => {
+    openSearch(e.detail?.query || '');
+  }) as EventListener);
+</script>

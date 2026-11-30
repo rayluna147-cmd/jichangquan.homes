@@ -1,0 +1,500 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import CircleHero from '../components/CircleHero.astro';
+import FeaturedBrands from '../components/FeaturedBrands.astro';
+import PackageSelector from '../components/PackageSelector.astro';
+import PriceComparison from '../components/PriceComparison.astro';
+import { getEditorialBrands } from '../utils/brands';
+
+const brands = getEditorialBrands();
+const homeFaqs = [
+  {
+    q: '机场圈的编辑推荐排行榜和客观价格排序有什么区别？',
+    a: '编辑推荐排行榜（光年梯 → 极连云 → 快狸 → 速界 → 边缘节点 → 可信云）是本站运营者指定的推广推荐顺序，不是独立网络测速排名；客观套餐比较表则严格按照折前月付价格、每月流量与每 GB 单位流量成本进行排序，二者分开展示，互不篡改。'
+  },
+  {
+    q: '网站上标注的优惠码能打几折？',
+    a: '目前六个品牌的优惠码（GNT80、JLY888、kl888、sujie888、xk808、kxy80）由运营者提供，具体折扣比例、适用套餐与有效期暂未独立核验，本站不会根据优惠码里的数字推断折扣，请以服务商结算页面实际显示为准。'
+  },
+  {
+    q: '为什么部分品牌的线路类型、节点数量或测速数据显示“暂未核验”？',
+    a: '机场圈坚持真实证据原则。对于尚未完成独立测试或未取得公开核验资料的字段，我们统一标注为暂未核验，不编造节点数量、晚高峰速度、流媒体解锁或虚构使用体验。'
+  },
+  {
+    q: '新手第一次选择机场，应该先看月付还是年付？',
+    a: '建议优先从月付套餐入手（例如 15 元或 18 元档位），先在自己的实际网络环境和常用设备（Windows、macOS、Linux、Android 或 iOS）上验证可用性与稳定性，再决定是否长期续费。'
+  }
+];
+
+const faqSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: homeFaqs.map((f) => ({
+    '@type': 'Question',
+    name: f.q,
+    acceptedAnswer: { '@type': 'Answer', text: f.a }
+  }))
+};
+
+const itemListSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'ItemList',
+  name: '机场圈本期编辑推荐品牌',
+  itemListElement: brands.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.name,
+    url: `https://jichangquan.homes/brands/${b.slug}/`
+  }))
+};
+---
+
+<BaseLayout
+  title="机场推荐与机场排行榜｜2026品牌测评、套餐对比 - 机场圈"
+  description="机场圈整理机场推荐、梯子推荐、机场品牌测评、套餐价格、优惠码以及Clash、小火箭、Windows、Linux、Android、iOS客户端知识，帮助用户比较不同机场的服务资料与套餐。"
+  jsonLd={[itemListSchema, faqSchema]}
+>
+  <CircleHero />
+  <FeaturedBrands />
+  <PackageSelector />
+  <PriceComparison />
+
+  <!-- G. 热门专题 -->
+  <section class="section">
+    <div class="container">
+      <div class="block-head">
+        <span class="eyebrow">CURATED TOPICS · 热门专题</span>
+        <h2>按场景进入核心消费决策专题</h2>
+      </div>
+      <div class="topics-layout">
+        <div class="topic-lead">
+          <span class="tag tag-cobalt">核心决策指南</span>
+          <h3><a href="/rankings/">2026 机场推荐排行榜：编辑推荐与客观价格双轨对照</a></h3>
+          <p>把推广顺序和真实价格、流量单价彻底拆开看，了解 15 元、18 元与 25 元档位的真实差异。</p>
+          <a href="/rankings/" class="btn btn-primary btn-sm">进入排行榜 →</a>
+        </div>
+        <div class="topic-list">
+          <a href="/ladder/" class="topic-row"><span>梯子推荐完整指南</span><span>从需求到套餐比较 →</span></a>
+          <a href="/recommend/value/" class="topic-row"><span>性价比机场推荐</span><span>按折前每 GB 成本排序 →</span></a>
+          <a href="/recommend/budget/" class="topic-row"><span>便宜机场推荐</span><span>15 元低门槛月付分析 →</span></a>
+          <a href="/recommend/monthly/" class="topic-row"><span>月付机场与年付对比</span><span>降低试错风险的付费策略 →</span></a>
+          <a href="/recommend/stable/" class="topic-row"><span>稳定机场判断方法</span><span>不靠口号的客观评估维度 →</span></a>
+          <a href="/recommend/beginner/" class="topic-row"><span>新手机场选择指南</span><span>第一次购买前必须核验的事项 →</span></a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- H. 设备与客户端 -->
+  <section class="section section-silver">
+    <div class="container">
+      <div class="block-head">
+        <span class="eyebrow">PLATFORMS & CLIENTS · 设备与客户端百科</span>
+        <h2>按你的操作系统选择在维护的正规客户端</h2>
+      </div>
+      <div class="platform-strip">
+        <a href="/platforms/windows/" class="plat-item">
+          <span class="plat-os mono">WINDOWS</span>
+          <strong>Windows 机场客户端</strong>
+          <span>Clash Verge Rev · v2rayN · FlClash</span>
+        </a>
+        <a href="/platforms/macos/" class="plat-item">
+          <span class="plat-os mono">MACOS</span>
+          <strong>Mac 机场客户端</strong>
+          <span>Clash Verge Rev · Stash · Surge</span>
+        </a>
+        <a href="/platforms/linux/" class="plat-item">
+          <span class="plat-os mono">LINUX</span>
+          <strong>Linux 机场客户端</strong>
+          <span>Clash Verge Rev · sing-box · Mihomo</span>
+        </a>
+        <a href="/platforms/android/" class="plat-item">
+          <span class="plat-os mono">ANDROID</span>
+          <strong>Android 安卓客户端</strong>
+          <span>v2rayNG · FlClash · Hiddify · sing-box</span>
+        </a>
+        <a href="/platforms/ios/" class="plat-item">
+          <span class="plat-os mono">IOS</span>
+          <strong>iOS / iPhone 客户端</strong>
+          <span>Shadowrocket · Quantumult X · Stash</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- I. 最新深度评测 -->
+  <section class="section">
+    <div class="container">
+      <div class="block-head">
+        <span class="eyebrow">REVIEWS · 最新深度评测</span>
+        <h2>品牌套餐与公开资料评测</h2>
+      </div>
+      <div class="reviews-layout">
+        <article class="review-featured">
+          <span class="tag tag-cobalt">NO.1 重点评测</span>
+          <h3><a href="/reviews/guangnianti/">光年梯机场测评：18元120GB套餐、GNT80优惠码与推荐理由</a></h3>
+          <p>
+            在首批收录的六个品牌中，光年梯以 18 元折前月付提供 120GB 月流量，折前单位流量成本 0.15 元/GB。本文完整拆解其套餐结构、与 100GB/50GB 档位的横向对比，并列出购买前仍需自行核验的线路与客户端事项。
+          </p>
+          <a href="/reviews/guangnianti/" class="btn btn-secondary btn-sm">阅读完整评测 →</a>
+        </article>
+        <div class="review-index">
+          {brands.slice(1).map((b) => (
+            <a href={`/reviews/${b.slug}/`} class="review-index-row">
+              <div>
+                <strong>{b.name}机场测评</strong>
+                <span>折前 ¥{b.primaryPlan?.originalPrice} / {b.primaryPlan?.monthlyTraffic}GB · 优惠码 {b.couponCode}</span>
+              </div>
+              <span class="mono">NO.0{b.displayRank} →</span>
+            </a>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- J. 线路与协议百科 -->
+  <section class="section section-silver">
+    <div class="container">
+      <div class="block-head">
+        <span class="eyebrow">ENCYCLOPEDIA · 线路、IP 与协议百科</span>
+        <h2>理清技术概念，不被营销术语误导</h2>
+      </div>
+      <div class="ency-grid">
+        <div class="ency-col">
+          <h3>网络线路</h3>
+          <p>区分公网直连、国内中转、BGP 多线路由与 IPLC/IEPL 内网专线的成本结构与差异。</p>
+          <div class="ency-links">
+            <a href="/network/relay/">中转机场</a>
+            <a href="/network/bgp/">BGP 机场</a>
+            <a href="/network/direct/">直连机场</a>
+            <a href="/network/iplc-iepl/">IPLC / IEPL 专线</a>
+          </div>
+        </div>
+        <div class="ency-col">
+          <h3>IP 类型</h3>
+          <p>准确理解原生 IP、住宅 IP、家宽 IP 与机房 IP 的归属地、ASN 特征与适用场景。</p>
+          <div class="ency-links">
+            <a href="/ip/native/">原生 IP</a>
+            <a href="/ip/home-broadband/">家宽 IP</a>
+            <a href="/ip/residential/">住宅 IP</a>
+            <a href="/ip/">IP 类型总览</a>
+          </div>
+        </div>
+        <div class="ency-col">
+          <h3>网络协议与内核</h3>
+          <p>了解 Shadowsocks、SSR、V2Ray、Trojan 协议演进，以及 Mihomo 与 sing-box 内核兼容关系。</p>
+          <div class="ency-links">
+            <a href="/protocols/ss/">SS 协议</a>
+            <a href="/protocols/ssr/">SSR 协议</a>
+            <a href="/protocols/v2ray/">V2Ray 生态</a>
+            <a href="/protocols/trojan/">Trojan 协议</a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- K & L. 情报与 FAQ -->
+  <section class="section">
+    <div class="container faq-news-grid">
+      <div>
+        <span class="eyebrow">INTELLIGENCE · 行业情报与更新</span>
+        <h2 style="margin:8px 0 18px;">真实核验动态</h2>
+        <div class="news-list">
+          <a href="/news/jcq-2026-rebuild-launch/" class="news-row">
+            <span class="mono">2026-11-30</span>
+            <strong>机场圈 2026 品牌数据库与双轨榜单系统正式上线</strong>
+          </a>
+          <a href="/news/client-maintenance-status-2026/" class="news-row">
+            <span class="mono">2026-11-30</span>
+            <strong>2026 主流桌面与移动端代理客户端维护状态核验汇总</strong>
+          </a>
+          <a href="/news/" class="btn btn-secondary btn-sm" style="margin-top:12px;">查看全部情报 →</a>
+        </div>
+      </div>
+
+      <div>
+        <span class="eyebrow">FAQ · 常见问题</span>
+        <h2 style="margin:8px 0 18px;">购买前常见疑问</h2>
+        <div class="home-faq-list">
+          {homeFaqs.map((f) => (
+            <details class="home-faq-item">
+              <summary>{f.q}</summary>
+              <p>{f.a}</p>
+            </details>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+</BaseLayout>
+
+<style>
+  .block-head {
+    margin-bottom: 28px;
+  }
+  .block-head h2 {
+    font-size: clamp(26px, 3vw, 36px);
+    margin: 8px 0 0;
+  }
+
+  .topics-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.2fr;
+    gap: 32px;
+    align-items: start;
+  }
+
+  .topic-lead {
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-md);
+    padding: 28px;
+  }
+
+  .topic-lead h3 {
+    font-size: 22px;
+    margin: 14px 0 12px;
+  }
+
+  .topic-lead h3 a {
+    color: var(--jcq-ink);
+  }
+
+  .topic-lead p {
+    color: var(--jcq-muted);
+    font-size: 15px;
+    margin: 0 0 20px;
+  }
+
+  .topic-list {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--jcq-border);
+  }
+
+  .topic-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--jcq-border);
+    color: var(--jcq-ink);
+  }
+
+  .topic-row:hover {
+    color: var(--jcq-cobalt);
+  }
+
+  .topic-row span:first-child {
+    font-weight: 700;
+  }
+
+  .topic-row span:last-child {
+    font-size: 13px;
+    color: var(--jcq-muted);
+  }
+
+  .platform-strip {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 14px;
+  }
+
+  .plat-item {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    padding: 20px;
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-md);
+    color: var(--jcq-ink);
+  }
+
+  .plat-item:hover {
+    border-color: var(--jcq-cobalt);
+  }
+
+  .plat-os {
+    font-size: 11px;
+    color: var(--jcq-cobalt);
+    font-weight: 700;
+  }
+
+  .plat-item span:last-child {
+    font-size: 13px;
+    color: var(--jcq-muted);
+  }
+
+  .reviews-layout {
+    display: grid;
+    grid-template-columns: 1fr 1.15fr;
+    gap: 32px;
+  }
+
+  .review-featured {
+    padding: 28px;
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-md);
+  }
+
+  .review-featured h3 {
+    font-size: 22px;
+    margin: 12px 0;
+  }
+
+  .review-featured h3 a {
+    color: var(--jcq-ink);
+  }
+
+  .review-featured p {
+    font-size: 15px;
+    color: var(--jcq-muted);
+    margin: 0 0 20px;
+  }
+
+  .review-index {
+    display: flex;
+    flex-direction: column;
+    border-top: 1px solid var(--jcq-border);
+  }
+
+  .review-index-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 4px;
+    border-bottom: 1px solid var(--jcq-border);
+    color: var(--jcq-ink);
+  }
+
+  .review-index-row:hover {
+    color: var(--jcq-cobalt);
+  }
+
+  .review-index-row strong {
+    display: block;
+    font-size: 16px;
+  }
+
+  .review-index-row span {
+    font-size: 13px;
+    color: var(--jcq-muted);
+  }
+
+  .ency-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+  }
+
+  .ency-col {
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-md);
+    padding: 24px;
+  }
+
+  .ency-col h3 {
+    font-size: 19px;
+    margin-bottom: 8px;
+  }
+
+  .ency-col p {
+    font-size: 14px;
+    color: var(--jcq-muted);
+    margin: 0 0 16px;
+  }
+
+  .ency-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .ency-links a {
+    font-size: 13px;
+    padding: 5px 12px;
+    background: var(--jcq-paper);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-pill);
+    color: var(--jcq-ink);
+  }
+
+  .ency-links a:hover {
+    border-color: var(--jcq-cobalt);
+    color: var(--jcq-cobalt);
+  }
+
+  .faq-news-grid {
+    display: grid;
+    grid-template-columns: 0.9fr 1.1fr;
+    gap: 40px;
+  }
+
+  .news-list {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .news-row {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    padding: 14px 0;
+    border-bottom: 1px solid var(--jcq-border);
+    color: var(--jcq-ink);
+  }
+
+  .news-row span {
+    font-size: 12px;
+    color: var(--jcq-muted);
+  }
+
+  .home-faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .home-faq-item {
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-sm);
+    padding: 14px 18px;
+  }
+
+  .home-faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .home-faq-item p {
+    margin: 10px 0 0;
+    font-size: 14px;
+    color: var(--jcq-muted);
+  }
+
+  @media (max-width: 960px) {
+    .topics-layout,
+    .reviews-layout,
+    .ency-grid,
+    .faq-news-grid {
+      grid-template-columns: 1fr;
+    }
+    .platform-strip {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (max-width: 520px) {
+    .platform-strip {
+      grid-template-columns: 1fr;
+    }
+  }
+</style>

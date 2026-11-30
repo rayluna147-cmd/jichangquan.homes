@@ -1,0 +1,27 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import PriceComparison from '../../components/PriceComparison.astro';
+import PackageSelector from '../../components/PackageSelector.astro';
+---
+
+<BaseLayout
+  title="机场套餐价格对比｜月付、年付、一次性套餐与每GB成本 - 机场圈"
+  description="汇总机场圈全部已收录品牌的月付、年付与一次性套餐价格，支持按月付总价、月流量与折前每 GB 单位流量成本排序筛选。"
+>
+  <section class="section-tight" style="border-bottom: 1px solid var(--jcq-border);">
+    <div class="container">
+      <nav class="breadcrumb"><a href="/">首页</a><span>/</span><span>套餐价格</span></nav>
+      <span class="eyebrow">PRICING · 套餐数据库</span>
+      <h1 style="font-size:clamp(30px, 4vw, 46px); margin:10px 0 14px;">机场套餐价格完整对比</h1>
+      <div style="display:flex; gap:10px; flex-wrap:wrap; margin-top:16px;">
+        <a href="/pricing/monthly/" class="btn btn-secondary btn-sm">月付套餐</a>
+        <a href="/pricing/annual/" class="btn btn-secondary btn-sm">年付套餐</a>
+        <a href="/pricing/one-time/" class="btn btn-secondary btn-sm">一次性套餐</a>
+        <a href="/coupons/" class="btn btn-secondary btn-sm">优惠码大全</a>
+      </div>
+    </div>
+  </section>
+
+  <PriceComparison />
+  <PackageSelector />
+</BaseLayout>

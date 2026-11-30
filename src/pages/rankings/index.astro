@@ -1,0 +1,26 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import FeaturedBrands from '../../components/FeaturedBrands.astro';
+import PriceComparison from '../../components/PriceComparison.astro';
+---
+
+<BaseLayout
+  title="机场排行榜与机场推荐榜单｜编辑推荐与客观价格双轨对照 - 机场圈"
+  description="机场圈双轨机场排行榜：明确区分本站编辑推广推荐顺序（光年梯、极连云、快狸、速界、边缘节点、可信云）与客观折前月付价格、每月流量、每GB成本排序。"
+>
+  <section class="section-tight" style="border-bottom: 1px solid var(--jcq-border);">
+    <div class="container">
+      <nav class="breadcrumb">
+        <a href="/">首页</a><span>/</span><span>机场排行榜</span>
+      </nav>
+      <span class="eyebrow">RANKINGS · 双轨排行榜</span>
+      <h1 style="font-size:clamp(30px, 4vw, 48px); margin:10px 0 14px;">2026 机场推荐排行榜</h1>
+      <p style="max-width:740px; color:var(--jcq-muted); margin:0;">
+        机场圈坚持将<strong>编辑推广推荐顺序</strong>与<strong>客观套餐价格排序</strong>分开展示。前者反映本站运营者指定的推荐顺序；后者完全依据折前月付价格、月流量与每 GB 单位流量成本自动排序，不因商业合作而篡改客观数据。
+      </p>
+    </div>
+  </section>
+
+  <FeaturedBrands />
+  <PriceComparison />
+</BaseLayout>

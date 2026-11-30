@@ -1,0 +1,323 @@
+---
+import BaseLayout from './BaseLayout.astro';
+
+export interface Props {
+  title: string;
+  description: string;
+  category: string;
+  publishedAt: string;
+  updatedAt: string;
+  author?: string;
+  verificationStatus?: string;
+  breadcrumbs: Array<{ label: string; href?: string }>;
+  headings?: Array<{ depth: number; slug: string; text: string }>;
+  faq?: Array<{ q: string; a: string }>;
+  relatedLinks?: Array<{ label: string; href: string }>;
+}
+
+const {
+  title,
+  description,
+  category,
+  publishedAt,
+  updatedAt,
+  author = '机场圈编辑部',
+  verificationStatus = '编辑核验',
+  breadcrumbs,
+  headings = [],
+  faq = [],
+  relatedLinks = []
+} = Astro.props;
+
+const siteUrl = 'https://jichangquan.homes';
+const pageUrl = new URL(Astro.url.pathname, siteUrl).toString();
+
+const breadcrumbSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'BreadcrumbList',
+  itemListElement: breadcrumbs.map((b, i) => ({
+    '@type': 'ListItem',
+    position: i + 1,
+    name: b.label,
+    ...(b.href ? { item: new URL(b.href, siteUrl).toString() } : {})
+  }))
+};
+
+const articleSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: title,
+  description,
+  author: { '@type': 'Organization', name: author },
+  publisher: { '@type': 'Organization', name: '机场圈' },
+  datePublished: publishedAt,
+  dateModified: updatedAt,
+  mainEntityOfPage: pageUrl
+};
+
+const faqSchema = faq.length
+  ? {
+      '@context': 'https://schema.org',
+      '@type': 'FAQPage',
+      mainEntity: faq.map((item) => ({
+        '@type': 'Question',
+        name: item.q,
+        acceptedAnswer: { '@type': 'Answer', text: item.a }
+      }))
+    }
+  : null;
+
+const jsonLd = [breadcrumbSchema, articleSchema, ...(faqSchema ? [faqSchema] : [])];
+const tocHeadings = headings.filter((h) => h.depth === 2 || h.depth === 3);
+---
+
+<BaseLayout title={`${title} - 机场圈`} description={description} ogType="article" jsonLd={jsonLd}>
+  <div class="read-progress" id="read-progress" aria-hidden="true"></div>
+
+  <article class="section">
+    <div class="container article-shell">
+      <div class="article-main">
+        <nav class="breadcrumb" aria-label="面包屑导航">
+          {breadcrumbs.map((b, idx) => (
+            <>
+              {idx > 0 && <span>/</span>}
+              {b.href ? <a href={b.href}>{b.label}</a> : <span>{b.label}</span>}
+            </>
+          ))}
+        </nav>
+
+        <header class="article-header">
+          <div class="article-tags">
+            <span class="tag tag-cobalt">{category}</span>
+            <span class="tag">{verificationStatus}</span>
+          </div>
+          <h1 class="article-h1">{title}</h1>
+          <p class="article-lead">{description}</p>
+          <div class="article-meta mono">
+            <span>作者：{author}</span>
+            <span>发布：{publishedAt}</span>
+            <span>更新：{updatedAt}</span>
+            <button type="button" id="copy-article-url" class="copy-url-btn">复制文章链接</button>
+          </div>
+        </header>
+
+        <div class="prose">
+          <slot />
+        </div>
+
+        {faq.length > 0 && (
+          <section class="article-faq">
+            <h2>常见问题 (FAQ)</h2>
+            <div class="faq-list">
+              {faq.map((item) => (
+                <details class="faq-item">
+                  <summary>{item.q}</summary>
+                  <p>{item.a}</p>
+                </details>
+              ))}
+            </div>
+          </section>
+        )}
+
+        {relatedLinks.length > 0 && (
+          <section class="related-box">
+            <h3>相关专题与延伸阅读</h3>
+            <div class="related-grid">
+              {relatedLinks.map((link) => (
+                <a href={link.href} class="related-link">{link.label} →</a>
+              ))}
+            </div>
+          </section>
+        )}
+      </div>
+
+      {tocHeadings.length > 0 && (
+        <aside class="article-toc" aria-label="文章目录">
+          <div class="toc-sticky">
+            <div class="eyebrow" style="margin-bottom:10px;">目录 CONTENTS</div>
+            <ul class="toc-list">
+              {tocHeadings.map((h) => (
+                <li class={h.depth === 3 ? 'is-sub' : ''}>
+                  <a href={`#${h.slug}`}>{h.text}</a>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </aside>
+      )}
+    </div>
+  </article>
+</BaseLayout>
+
+<style>
+  .read-progress {
+    position: fixed;
+    top: 72px;
+    left: 0;
+    height: 2px;
+    width: 0%;
+    background: var(--jcq-cobalt);
+    z-index: 45;
+  }
+
+  .article-shell {
+    display: grid;
+    grid-template-columns: minmax(0, 780px) 260px;
+    justify-content: center;
+    gap: 56px;
+  }
+
+  .article-header {
+    margin-bottom: 32px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid var(--jcq-border);
+  }
+
+  .article-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .article-h1 {
+    font-size: clamp(28px, 3.6vw, 42px);
+    line-height: 1.2;
+    margin: 0 0 14px;
+  }
+
+  .article-lead {
+    font-size: 17px;
+    color: var(--jcq-muted);
+    margin: 0 0 18px;
+  }
+
+  .article-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 14px;
+    font-size: 13px;
+    color: var(--jcq-muted);
+  }
+
+  .copy-url-btn {
+    border: 1px solid var(--jcq-border);
+    background: var(--jcq-white);
+    color: var(--jcq-ink);
+    padding: 4px 10px;
+    border-radius: var(--jcq-radius-pill);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .article-toc {
+    display: block;
+  }
+
+  .toc-sticky {
+    position: sticky;
+    top: 96px;
+    padding-left: 16px;
+    border-left: 1px solid var(--jcq-border);
+  }
+
+  .toc-list {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    font-size: 13px;
+  }
+
+  .toc-list li.is-sub {
+    padding-left: 12px;
+  }
+
+  .toc-list a {
+    color: var(--jcq-muted);
+  }
+
+  .toc-list a:hover {
+    color: var(--jcq-cobalt);
+  }
+
+  .article-faq {
+    margin-top: 48px;
+    padding-top: 28px;
+    border-top: 1px solid var(--jcq-border);
+  }
+
+  .faq-list {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  .faq-item {
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-sm);
+    padding: 14px 18px;
+  }
+
+  .faq-item summary {
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .faq-item p {
+    margin: 10px 0 0;
+    font-size: 15px;
+    color: var(--jcq-muted);
+  }
+
+  .related-box {
+    margin-top: 40px;
+    padding: 24px;
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    border-radius: var(--jcq-radius-md);
+  }
+
+  .related-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 10px;
+  }
+
+  .related-link {
+    font-size: 14px;
+    font-weight: 600;
+    padding: 8px 0;
+  }
+
+  @media (max-width: 1080px) {
+    .article-shell {
+      grid-template-columns: minmax(0, 780px);
+    }
+    .article-toc {
+      display: none;
+    }
+  }
+</style>
+
+<script>
+  const bar = document.getElementById('read-progress');
+  window.addEventListener('scroll', () => {
+    if (!bar) return;
+    const h = document.documentElement;
+    const pct = (h.scrollTop / (h.scrollHeight - h.clientHeight || 1)) * 100;
+    bar.style.width = `${Math.min(100, Math.max(0, pct))}%`;
+  }, { passive: true });
+
+  const copyBtn = document.getElementById('copy-article-url');
+  copyBtn?.addEventListener('click', async () => {
+    try {
+      await navigator.clipboard.writeText(window.location.href);
+      copyBtn.textContent = '已复制链接';
+      setTimeout(() => { copyBtn.textContent = '复制文章链接'; }, 1800);
+    } catch {}
+  });
+</script>

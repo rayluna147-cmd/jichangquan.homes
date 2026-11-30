@@ -1,0 +1,91 @@
+---
+import BaseLayout from '../../layouts/BaseLayout.astro';
+import { CLIENTS } from '../../data/clients/index';
+
+export function getStaticPaths() {
+  return CLIENTS.map((client) => ({
+    params: { slug: client.slug },
+    props: { client }
+  }));
+}
+
+const { client } = Astro.props;
+
+const platformSlugMap: Record<string, string> = {
+  Windows: 'windows',
+  macOS: 'macos',
+  Linux: 'linux',
+  Android: 'android',
+  iOS: 'ios'
+};
+
+const softwareSchema = {
+  '@context': 'https://schema.org',
+  '@type': 'SoftwareApplication',
+  name: client.name,
+  operatingSystem: client.platforms.join(', '),
+  applicationCategory: 'NetworkingApplication',
+  description: client.summary
+};
+---
+
+<BaseLayout
+  title={`${client.name} 客户端百科｜支持平台、内核与协议兼容 - 机场圈`}
+  description={`${client.name}（${client.aliases.join(' / ')}）客户端资料：支持 ${client.platforms.join('、')}，内核 ${client.core}，维护状态与官方获取渠道说明。`}
+  jsonLd={softwareSchema}
+>
+  <section class="section">
+    <div class="container prose-container">
+      <nav class="breadcrumb">
+        <a href="/">首页</a><span>/</span>
+        <a href="/clients/">客户端百科</a><span>/</span>
+        <span>{client.name}</span>
+      </nav>
+
+      <div style="display:flex; gap:8px; margin-bottom:12px;">
+        <span class={`tag ${client.maintenanceStatus === 'active' ? 'tag-cobalt' : ''}`}>
+          {client.maintenanceStatus === 'active' ? '活跃维护' : '已停更 / 历史项目'}
+        </span>
+        <span class="tag">{client.license}</span>
+      </div>
+
+      <h1 style="font-size:clamp(28px, 4vw, 42px); margin:0 0 14px;">{client.name}</h1>
+      <p style="font-size:17px; color:var(--jcq-muted);">{client.summary}</p>
+
+      <div class="table-wrap" style="margin:24px 0;">
+        <table class="jcq-table">
+          <tbody>
+            <tr><th>软件名称</th><td>{client.name}</td></tr>
+            <tr><th>常见别名</th><td>{client.aliases.join('、')}</td></tr>
+            <tr><th>支持平台</th><td>{client.platforms.join(' / ')}</td></tr>
+            <tr><th>底层内核</th><td class="mono">{client.core}</td></tr>
+            <tr><th>支持协议</th><td>{client.protocols.join('、')}</td></tr>
+            <tr><th>授权与价格</th><td>{client.price}（{client.license}）</td></tr>
+            <tr><th>官方项目 / 渠道</th><td>{client.officialProject} · {client.officialDownloadChannel}</td></tr>
+            <tr><th>最近核验时间</th><td class="mono">{client.lastVerifiedAt}</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="prose">
+        <h2>使用与安全提示</h2>
+        {client.maintenanceStatus !== 'active' ? (
+          <blockquote>
+            <strong>停更提示：</strong> {client.name} 已不再进行官方安全更新。新老用户均建议迁移至当前活跃维护的客户端（如桌面端 <a href="/clients/clash-verge-rev/">Clash Verge Rev</a>、<a href="/clients/v2rayn/">v2rayN</a> 或全平台 <a href="/clients/sing-box/">sing-box</a>），切勿从非官方站点下载所谓“破解版”或“修改版”。
+          </blockquote>
+        ) : (
+          <p>
+            请始终通过官方 GitHub Releases、Apple App Store 或 Google Play 等正规渠道获取 {client.name} 安装包。导入机场订阅前，建议先确认所购机场套餐支持的协议格式（如 Clash YAML、sing-box JSON 或通用 Base64 订阅）与该客户端内核兼容。
+          </p>
+        )}
+
+        <h2>按平台继续浏览</h2>
+        <ul>
+          {client.platforms.map((p) => (
+            <li><a href={`/platforms/${platformSlugMap[p]}/`}>{p} 机场客户端推荐与使用指南</a></li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  </section>
+</BaseLayout>

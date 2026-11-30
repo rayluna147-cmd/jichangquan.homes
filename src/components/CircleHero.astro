@@ -1,0 +1,193 @@
+<section class="circle-hero">
+  <div class="container hero-grid">
+    <div class="hero-copy">
+      <span class="eyebrow reveal-line">JCQ · AIRPORT CIRCLE · 2026</span>
+      <h1 class="hero-title">
+        <span class="sr-only">机场推荐，</span>
+        <span class="hero-line reveal-line">好机场，</span>
+        <span class="hero-line reveal-line reveal-delay-1">值得认真挑。</span>
+      </h1>
+      <p class="hero-subtitle reveal-line reveal-delay-2">
+        从品牌资料、月付价格、流量单价到客户端使用，整理不同机场的真实公开数据，帮助你做出透明、理性的网络服务选择。
+      </p>
+
+      <div class="hero-actions reveal-line reveal-delay-3">
+        <a href="#the-selection" class="btn btn-primary">查看机场推荐</a>
+        <a href="#price-comparison" class="btn btn-secondary">比较套餐价格</a>
+      </div>
+
+      <form class="hero-search reveal-line reveal-delay-3" id="hero-search-form" role="search">
+        <input
+          type="search"
+          id="hero-search-input"
+          class="hero-search-input"
+          placeholder="搜索机场、Clash、小火箭、Linux、安卓客户端……"
+          aria-label="搜索全站内容"
+        />
+        <button type="submit" class="btn btn-primary btn-sm">搜索</button>
+      </form>
+    </div>
+
+    <div class="hero-object reveal-line reveal-delay-2" aria-hidden="true">
+      <!-- THE CIRCLE OBJECT: Interlocking Porcelain White & Klein Blue sculptural rings -->
+      <svg viewBox="0 0 420 420" width="420" height="420" class="circle-svg">
+        <defs>
+          <radialGradient id="porcelainGrad" cx="35%" cy="30%" r="70%">
+            <stop offset="0%" stop-color="#FFFFFF" />
+            <stop offset="65%" stop-color="#F1F1EC" />
+            <stop offset="100%" stop-color="#DDDED8" />
+          </radialGradient>
+          <radialGradient id="cobaltGrad" cx="30%" cy="25%" r="75%">
+            <stop offset="0%" stop-color="#1E52E0" />
+            <stop offset="55%" stop-color="#002FA7" />
+            <stop offset="100%" stop-color="#001D6B" />
+          </radialGradient>
+          <filter id="softShadow" x="-15%" y="-15%" width="130%" height="130%">
+            <feDropShadow dx="0" dy="14" stdDeviation="16" flood-color="#18191B" flood-opacity="0.09" />
+          </filter>
+        </defs>
+        <!-- Back porcelain ring -->
+        <circle
+          cx="175"
+          cy="195"
+          r="112"
+          fill="none"
+          stroke="url(#porcelainGrad)"
+          stroke-width="38"
+          filter="url(#softShadow)"
+        />
+        <!-- Interlocking Klein Blue C-ring -->
+        <path
+          d="M 332 140 A 112 112 0 1 0 332 308"
+          fill="none"
+          stroke="url(#cobaltGrad)"
+          stroke-width="38"
+          stroke-linecap="round"
+          filter="url(#softShadow)"
+        />
+        <!-- Top porcelain arc to create interlocking depth -->
+        <path
+          d="M 175 83 A 112 112 0 0 1 287 195"
+          fill="none"
+          stroke="url(#porcelainGrad)"
+          stroke-width="38"
+          stroke-linecap="round"
+        />
+      </svg>
+    </div>
+  </div>
+</section>
+
+<style>
+  .circle-hero {
+    padding: 56px 0 64px;
+    border-bottom: 1px solid var(--jcq-border);
+    background: var(--jcq-paper);
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: center;
+    gap: 40px;
+  }
+
+  .hero-title {
+    font-size: clamp(40px, 5.4vw, 68px);
+    line-height: 1.08;
+    margin: 14px 0 20px;
+    letter-spacing: -0.03em;
+  }
+
+  .hero-line {
+    display: block;
+  }
+
+  .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .hero-subtitle {
+    font-size: clamp(16px, 1.4vw, 19px);
+    color: var(--jcq-muted);
+    max-width: 580px;
+    margin: 0 0 28px;
+    line-height: 1.75;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 28px;
+  }
+
+  .hero-search {
+    display: flex;
+    gap: 8px;
+    max-width: 540px;
+    background: var(--jcq-white);
+    border: 1px solid var(--jcq-border);
+    padding: 6px 6px 6px 16px;
+    border-radius: var(--jcq-radius-pill);
+  }
+
+  .hero-search:focus-within {
+    border-color: var(--jcq-cobalt);
+  }
+
+  .hero-search-input {
+    flex: 1;
+    border: none;
+    background: transparent;
+    font-size: 15px;
+    color: var(--jcq-ink);
+    outline: none;
+    min-width: 0;
+  }
+
+  .hero-object {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+
+  .circle-svg {
+    width: min(360px, 100%);
+    height: auto;
+  }
+
+  @media (max-width: 900px) {
+    .circle-hero {
+      padding: 36px 0 44px;
+    }
+    .hero-grid {
+      grid-template-columns: 1fr;
+      gap: 28px;
+    }
+    .hero-object {
+      order: -1;
+      justify-content: flex-start;
+    }
+    .circle-svg {
+      width: 140px;
+    }
+  }
+</style>
+
+<script>
+  const form = document.getElementById('hero-search-form');
+  const input = document.getElementById('hero-search-input') as HTMLInputElement | null;
+  form?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    window.dispatchEvent(new CustomEvent('jcq:open-search', { detail: { query: input?.value || '' } }));
+  });
+</script>

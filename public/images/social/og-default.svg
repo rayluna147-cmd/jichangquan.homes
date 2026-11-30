@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 630" width="1200" height="630">
+  <rect width="1200" height="630" fill="#FAFAF7"/>
+  <circle cx="880" cy="315" r="160" fill="none" stroke="#ECEDE9" stroke-width="44"/>
+  <path d="M1050 185 A160 160 0 1 0 1050 445" fill="none" stroke="#002FA7" stroke-width="44" stroke-linecap="round"/>
+  <text x="90" y="210" font-family="sans-serif" font-size="24" font-weight="700" letter-spacing="6" fill="#002FA7">JCQ | AIRPORT CIRCLE</text>
+  <text x="90" y="310" font-family="sans-serif" font-size="72" font-weight="700" fill="#18191B">机场圈</text>
+  <text x="90" y="395" font-family="sans-serif" font-size="34" fill="#666A70">好机场，值得认真挑。</text>
+  <text x="90" y="485" font-family="monospace" font-size="22" fill="#18191B">jichangquan.homes</text>
+</svg>
