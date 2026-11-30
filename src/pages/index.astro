@@ -1,12 +1,14 @@
 ---
 import BaseLayout from '../layouts/BaseLayout.astro';
 import CircleHero from '../components/CircleHero.astro';
-import FeaturedBrands from '../components/FeaturedBrands.astro';
 import PackageSelector from '../components/PackageSelector.astro';
-import PriceComparison from '../components/PriceComparison.astro';
+import CouponCopy from '../components/CouponCopy.astro';
 import { getEditorialBrands } from '../utils/brands';
+import { CLIENTS } from '../data/clients/index';
 
 const brands = getEditorialBrands();
+const topBrand = brands[0];
+const activeClientCount = CLIENTS.filter((c) => c.maintenanceStatus === 'active').length;
 const homeFaqs = [
   {
     q: '机场圈的编辑推荐排行榜和客观价格排序有什么区别？',
@@ -55,9 +57,51 @@ const itemListSchema = {
   jsonLd={[itemListSchema, faqSchema]}
 >
   <CircleHero />
-  <FeaturedBrands />
+
+  <!-- 本期首推速览 & 平台数据入口（完整 6 品牌榜单与价格表独立置于 /rankings/ 与 /pricing/） -->
+  <section class="section-tight section-cobalt" id="home-spotlight">
+    <div class="container home-spot-grid">
+      <div class="home-spot-left">
+        <span class="eyebrow" style="color:rgba(255,255,255,0.72);">EDITORIAL SPOTLIGHT · 本期首推速览</span>
+        {topBrand && (
+          <>
+            <h2 style="font-size:clamp(26px, 3vw, 36px); margin:10px 0 12px;">
+              NO.01 {topBrand.name} · 折前 ¥{topBrand.primaryPlan?.originalPrice}/月 {topBrand.primaryPlan?.monthlyTraffic}GB
+            </h2>
+            <p style="color:rgba(255,255,255,0.86); margin:0 0 20px; max-width:580px; font-size:15px;">
+              {topBrand.recommendationReason} 完整 6 品牌双轨排行榜与可排序套餐表已独立收录于「机场推荐」与「套餐价格」专栏。
+            </p>
+            <div style="display:flex; flex-wrap:wrap; align-items:center; gap:12px;">
+              <a href="/rankings/" class="btn btn-white">进入完整机场推荐榜单 →</a>
+              <a href="/pricing/" class="btn btn-outline-white">进入套餐价格对比表</a>
+              <CouponCopy code={topBrand.couponCode} brandName={topBrand.name} variant="dark" />
+            </div>
+          </>
+        )}
+      </div>
+
+      <div class="home-spot-stats mono">
+        <div class="spot-stat">
+          <span class="spot-num">{brands.length}</span>
+          <span class="spot-label">首批收录品牌</span>
+        </div>
+        <div class="spot-stat">
+          <span class="spot-num">¥15</span>
+          <span class="spot-label">最低折前月付</span>
+        </div>
+        <div class="spot-stat">
+          <span class="spot-num">¥0.15</span>
+          <span class="spot-label">最低折前每GB</span>
+        </div>
+        <div class="spot-stat">
+          <span class="spot-num">{activeClientCount}</span>
+          <span class="spot-label">活跃维护客户端</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <PackageSelector />
-  <PriceComparison />
 
   <!-- G. 热门专题 -->
   <section class="section">
@@ -231,6 +275,41 @@ const itemListSchema = {
 </BaseLayout>
 
 <style>
+  .home-spot-grid {
+    display: grid;
+    grid-template-columns: 1.35fr 0.65fr;
+    gap: 36px;
+    align-items: center;
+  }
+
+  .home-spot-stats {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 14px;
+  }
+
+  .spot-stat {
+    padding: 18px;
+    border-radius: var(--jcq-radius-md);
+    background: rgba(255, 255, 255, 0.09);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+  }
+
+  .spot-num {
+    display: block;
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--jcq-white);
+    line-height: 1.1;
+  }
+
+  .spot-label {
+    display: block;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.72);
+    margin-top: 6px;
+  }
+
   .block-head {
     margin-bottom: 28px;
   }
@@ -481,6 +560,7 @@ const itemListSchema = {
   }
 
   @media (max-width: 960px) {
+    .home-spot-grid,
     .topics-layout,
     .reviews-layout,
     .ency-grid,
