@@ -13,7 +13,8 @@
     "validate:content": "node scripts/validate-content.mjs",
     "validate:links": "node scripts/check-links.mjs",
     "validate:seo": "node scripts/check-seo.mjs",
-    "validate": "npm run check && npm run validate:content && npm run validate:seo && npm run validate:links"
+    "validate": "npm run check && npm run validate:content && npm run validate:seo && npm run validate:links",
+    "indexnow": "node scripts/indexnow/submit.mjs"
   },
   "dependencies": {
     "@astrojs/mdx": "^4.2.5",

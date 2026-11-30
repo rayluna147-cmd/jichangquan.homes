@@ -24,3 +24,6 @@ Thumbs.db
 # IDE
 .vscode/
 .idea/
+
+# Local IndexNow logs
+scripts/indexnow/submit.log
