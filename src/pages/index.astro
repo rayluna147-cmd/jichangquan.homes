@@ -52,8 +52,8 @@ const itemListSchema = {
 ---
 
 <BaseLayout
-  title="机场推荐与机场排行榜｜2026品牌测评、套餐对比 - 机场圈"
-  description="机场圈整理机场推荐、梯子推荐、机场品牌测评、套餐价格、优惠码以及Clash、小火箭、Windows、Linux、Android、iOS客户端知识，帮助用户比较不同机场的服务资料与套餐。"
+  title="机场推荐｜2026稳定机场、性价比机场与选择指南 - 机场圈"
+  description="2026机场推荐指南，整理机场品牌评测、套餐价格、线路类型、流量规则与客户端兼容信息，涵盖Clash、小火箭、Windows、Mac、Android及Linux客户端，帮助用户了解稳定机场与性价比机场的选择标准，客观比较不同品牌的特点与使用场景。"
   jsonLd={[itemListSchema, faqSchema]}
 >
   <CircleHero />
@@ -63,11 +63,14 @@ const itemListSchema = {
     <div class="container home-spot-grid">
       <div class="home-spot-left">
         <span class="eyebrow" style="color:rgba(255,255,255,0.72);">EDITORIAL SPOTLIGHT · 本期首推速览</span>
+        <h2 style="font-size:clamp(26px, 3vw, 36px); margin:10px 0 8px;">
+          2026机场推荐与品牌选择指南
+        </h2>
         {topBrand && (
           <>
-            <h2 style="font-size:clamp(26px, 3vw, 36px); margin:10px 0 12px;">
+            <h3 style="font-size:clamp(18px, 2vw, 22px); font-weight:600; margin:0 0 12px; color:rgba(255,255,255,0.94);">
               NO.01 {topBrand.name} · 折前 ¥{topBrand.primaryPlan?.originalPrice}/月 {topBrand.primaryPlan?.monthlyTraffic}GB
-            </h2>
+            </h3>
             <p style="color:rgba(255,255,255,0.86); margin:0 0 20px; max-width:580px; font-size:15px;">
               {topBrand.recommendationReason} 完整 6 品牌双轨排行榜与可排序套餐表已独立收录于「机场推荐」与「套餐价格」专栏。
             </p>
@@ -108,7 +111,7 @@ const itemListSchema = {
     <div class="container">
       <div class="block-head">
         <span class="eyebrow">CURATED TOPICS · 热门专题</span>
-        <h2>按场景进入核心消费决策专题</h2>
+        <h2>稳定机场与性价比机场应该如何选择？</h2>
       </div>
       <div class="topics-layout">
         <div class="topic-lead">
@@ -134,7 +137,7 @@ const itemListSchema = {
     <div class="container">
       <div class="block-head">
         <span class="eyebrow">PLATFORMS & CLIENTS · 设备与客户端百科</span>
-        <h2>按你的操作系统选择在维护的正规客户端</h2>
+        <h2>Clash、小火箭与各平台客户端指南</h2>
       </div>
       <div class="platform-strip">
         <a href="/platforms/windows/" class="plat-item">
@@ -202,7 +205,7 @@ const itemListSchema = {
     <div class="container">
       <div class="block-head">
         <span class="eyebrow">ENCYCLOPEDIA · 线路、IP 与协议百科</span>
-        <h2>理清技术概念，不被营销术语误导</h2>
+        <h2>不同机场线路有什么区别？</h2>
       </div>
       <div class="ency-grid">
         <div class="ency-col">
@@ -260,7 +263,7 @@ const itemListSchema = {
 
       <div>
         <span class="eyebrow">FAQ · 常见问题</span>
-        <h2 style="margin:8px 0 18px;">购买前常见疑问</h2>
+        <h2 style="margin:8px 0 18px;">机场推荐常见问题</h2>
         <div class="home-faq-list">
           {homeFaqs.map((f) => (
             <details class="home-faq-item">
