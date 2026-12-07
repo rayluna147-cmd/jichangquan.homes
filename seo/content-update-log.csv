@@ -1,3 +1,4 @@
 日期,URL,变更类型,变更说明,核验状态
 2026-11-30,全站,重建上线,完成 Porcelain Cobalt 视觉重建、品牌数据库、专题矩阵与 SEO 系统,已构建验证
 2026-12-02,/guides/clash-verge-rev-tun-rules-guide/,定时发布,新增 Clash Verge Rev 分流规则与 TUN 模式实操指南,已构建验证
+2026-12-07,/guides/shadowrocket-routing-battery-guide/,定时发布,新增 Shadowrocket 小火箭全局路由配置与 iOS 断流省电优化指南,已构建验证
